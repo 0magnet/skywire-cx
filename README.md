@@ -1,0 +1,17 @@
+# skywire-cx
+
+skywire-cx ports dmsg and skywire from Go to the
+[CX language](https://github.com/skycoin/skycoin-cx).
+
+The port is split at the wire protocol, not at the Go packages.
+
+- `dmsg-cx/` holds everything needed to speak dmsg on the wire.
+- `skywire-cx/` holds skywire. It imports dmsg-cx, and dmsg-cx never imports it.
+
+The live Go implementation in
+[skycoin/skywire](https://github.com/skycoin/skywire) `pkg/dmsg` is the
+oracle. The CX code must produce the same bytes as the Go code.
+
+The order of work is the noise layer first, then frames and the client
+session, then discovery. Milestone 1 is a CX client that joins the real dmsg
+network.
